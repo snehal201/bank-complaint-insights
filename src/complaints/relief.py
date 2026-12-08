@@ -175,9 +175,16 @@ def main() -> None:
     REPORTS.mkdir(parents=True, exist_ok=True)
     (REPORTS / "summary.md").write_text("\n".join(lines), encoding="utf-8")
     MODELS.mkdir(exist_ok=True)
-    joblib.dump({"features": feats, "model": models[best], "name": best}, MODELS / "relief.joblib")
+    cutoffs = {f"top {s:.0%}": float(np.quantile(scores[best], 1 - s)) for s in (0.1, 0.2, 0.3)}
+    joblib.dump({"features": feats, "model": models[best], "name": best, "cutoffs": cutoffs,
+                 "base_rate": float(df["relief"].mean()),
+                 "issues_by_product": {p: sorted(g["issue"].unique()) for p, g in df.groupby("product")}},
+                MODELS / "relief.joblib")
     print("\n".join(lines))
 
 
 if __name__ == "__main__":
-    main()
+    # Import from the package so the pickled Features class is complaints.relief.Features,
+    # not __main__.Features (which the app could not load).
+    from complaints.relief import main as package_main
+    package_main()

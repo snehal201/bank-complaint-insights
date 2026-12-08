@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import joblib
 import numpy as np
 import pandas as pd
 
@@ -20,6 +21,7 @@ from complaints.topics import build_vectorizer
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data" / "processed" / "bank_texts.parquet"
 OUT = ROOT / "data" / "processed" / "template_flags.parquet"
+MODELS = ROOT / "models"
 
 SIM_THRESHOLD = 0.5
 MIN_TWINS = 5
@@ -42,8 +44,13 @@ def count_twins(X, threshold: float = SIM_THRESHOLD, chunk: int = 1000) -> tuple
 
 def main() -> None:
     df = pd.read_parquet(DATA, columns=["complaint_id", "text"])
-    X = build_vectorizer().fit_transform(df["text"]).astype(np.float32)
+    vec = build_vectorizer()
+    X = vec.fit_transform(df["text"]).astype(np.float32)
     maxsim, twins = count_twins(X)
+    # Index used by the demo app to check a new complaint against all known ones.
+    MODELS.mkdir(exist_ok=True)
+    joblib.dump({"vectorizer": vec, "matrix": X.tocsr()}, MODELS / "template_index.joblib",
+                compress=3)
     out = pd.DataFrame({"complaint_id": df["complaint_id"], "max_similarity": maxsim,
                         "n_twins": twins, "is_template": twins >= MIN_TWINS})
     out.to_parquet(OUT, index=False)

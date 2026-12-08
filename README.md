@@ -14,7 +14,7 @@ See [docs/project_brief.md](docs/project_brief.md) for the business questions, s
 - [x] Routing classifier: TF-IDF + logistic regression, macro F1 0.85 on a later time period; 64% of complaints auto-routed at 94% accuracy (`reports/routing/summary.md`)
 - [x] Relief-risk analysis: logistic regression, ROC AUC 0.74; the top 20% of the queue holds 43% of relief cases (`reports/relief/summary.md`)
 - [ ] Power BI dashboard
-- [ ] Streamlit demo
+- [x] Streamlit demo: paste a complaint, get template check, team, topic and relief-risk queue position (`app/streamlit_app.py`)
 - [ ] Management deck (DE/EN) and recorded presentation
 
 ## Data
@@ -37,12 +37,14 @@ $env:PYTHONPATH = "src"
 .venv\Scripts\python -m complaints.topic_summary   # named topics + relief rates
 .venv\Scripts\python -m complaints.routing         # team routing classifier
 .venv\Scripts\python -m complaints.relief          # relief-risk model and drivers
+.venv\Scripts\streamlit run app\streamlit_app.py  # demo app
 .venv\Scripts\python -m pytest
 ```
 
 ## Project layout
 ```
-src/complaints/   download, preparation and analysis code
+app/              Streamlit demo
+src/complaints/   download, preparation, models and the analyzer service used by the app
 tests/            pytest tests
 docs/             project brief, later the management deck
 reports/          analysis output and charts
