@@ -12,7 +12,7 @@ See [docs/project_brief.md](docs/project_brief.md) for the business questions, s
 - [x] Template detection: 60.6% are mass-submitted near-duplicates (relief rate 0.7% vs 12.8%)
 - [x] Topic model of individual complaints: 16 named topics with relief rates (`reports/topics/summary.md`)
 - [x] Routing classifier: TF-IDF + logistic regression, macro F1 0.85 on a later time period; 64% of complaints auto-routed at 94% accuracy (`reports/routing/summary.md`)
-- [ ] Relief-risk analysis
+- [x] Relief-risk analysis: logistic regression, ROC AUC 0.74; the top 20% of the queue holds 43% of relief cases (`reports/relief/summary.md`)
 - [ ] Power BI dashboard
 - [ ] Streamlit demo
 - [ ] Management deck (DE/EN) and recorded presentation
@@ -36,6 +36,7 @@ $env:PYTHONPATH = "src"
 .venv\Scripts\python -m complaints.topics 16       # TF-IDF + NMF topic model
 .venv\Scripts\python -m complaints.topic_summary   # named topics + relief rates
 .venv\Scripts\python -m complaints.routing         # team routing classifier
+.venv\Scripts\python -m complaints.relief          # relief-risk model and drivers
 .venv\Scripts\python -m pytest
 ```
 
