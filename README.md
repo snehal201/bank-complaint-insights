@@ -11,7 +11,7 @@ See [docs/project_brief.md](docs/project_brief.md) for the business questions, s
 - [x] Complaint texts from the CFPB narratives archive: 78,284 bank complaints, Jan-Feb 2025
 - [x] Template detection: 60.6% are mass-submitted near-duplicates (relief rate 0.7% vs 12.8%)
 - [x] Topic model of individual complaints: 16 named topics with relief rates (`reports/topics/summary.md`)
-- [ ] Routing classifier
+- [x] Routing classifier: TF-IDF + logistic regression, macro F1 0.85 on a later time period; 64% of complaints auto-routed at 94% accuracy (`reports/routing/summary.md`)
 - [ ] Relief-risk analysis
 - [ ] Power BI dashboard
 - [ ] Streamlit demo
@@ -35,6 +35,7 @@ $env:PYTHONPATH = "src"
 .venv\Scripts\python -m complaints.duplicates      # flags template complaints
 .venv\Scripts\python -m complaints.topics 16       # TF-IDF + NMF topic model
 .venv\Scripts\python -m complaints.topic_summary   # named topics + relief rates
+.venv\Scripts\python -m complaints.routing         # team routing classifier
 .venv\Scripts\python -m pytest
 ```
 
