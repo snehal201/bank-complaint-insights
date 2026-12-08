@@ -1,0 +1,42 @@
+# Bank Complaint Insights
+
+What are bank customers complaining about, which problems end in compensation, and can complaints be routed automatically? This project answers those questions with NLP on real complaints from the CFPB Consumer Complaint Database, and turns the results into recommendations for a (fictional) bank's customer service team.
+
+See [docs/project_brief.md](docs/project_brief.md) for the business questions, stakeholders and deliverables.
+
+## Status
+- [x] Project brief
+- [x] Data download and preparation pipeline (tested)
+- [x] First data analysis (`reports/eda_summary.md`): 1,047,189 bank complaints, 01/2023-12/2026
+- [ ] Complaint texts from the CFPB narratives archive
+- [ ] Topic model of complaint texts
+- [ ] Routing classifier
+- [ ] Relief-risk analysis
+- [ ] Power BI dashboard
+- [ ] Streamlit demo
+- [ ] Management deck (DE/EN) and recorded presentation
+
+## Data
+[CFPB Consumer Complaint Database](https://www.consumerfinance.gov/data-research/consumer-complaints/), public domain. The bulk export is about 375 MB zipped. Only complaints about bank products received since 01/2023 are kept.
+
+The CFPB stopped publishing complaint narratives on 14 August 2026, so the current export has no text column. Texts published up to that date are in the CFPB's official [narratives archive](https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/).
+
+## Run it
+```powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+$env:PYTHONPATH = "src"
+.venv\Scripts\python -m complaints.download   # ~375 MB
+.venv\Scripts\python -m complaints.prepare    # writes data/processed/bank_complaints.parquet
+.venv\Scripts\python -m complaints.eda        # writes reports/eda_summary.md and charts
+.venv\Scripts\python -m pytest
+```
+
+## Project layout
+```
+src/complaints/   download, preparation and analysis code
+tests/            pytest tests
+docs/             project brief, later the management deck
+reports/          analysis output and charts
+data/             raw and processed data (not in git)
+```
