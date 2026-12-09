@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 
 from complaints.duplicates import MIN_TWINS, SIM_THRESHOLD
-from complaints.relief import CATEGORICAL
+from complaints.features import CATEGORICAL
 from complaints.texts import clean_text
 from complaints.topic_summary import TOPIC_NAMES
 

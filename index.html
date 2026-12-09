@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complaint Triage Demo · Bank Complaint Insights</title>
+<meta name="description" content="Paste a bank complaint: template check, team routing, topic and relief-risk band from models trained on real CFPB complaints.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
+<style>
+  :root{--ink:#14213D;--paper:#F7F6F2;--paper2:#ECEAE3;--body:#4A5568;--muted:#5F6672;--blue:#2A6F97;--orange:#D9822B;--line:#D9D6CC}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--body);font:16px/1.55 Inter,Arial,sans-serif}
+  header{background:var(--ink);color:#C9D3E3;padding:40px 24px 36px}
+  .wrap{max-width:980px;margin:0 auto}
+  .eyebrow{font:600 13px/1 Inter,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8CC4E0;margin:0 0 14px}
+  h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;color:var(--ink);margin:0}
+  header h1{color:#F7F6F2;font-size:40px;line-height:1.1}
+  header p{max-width:720px;margin:14px 0 0}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .badge{border:1px solid #3A4866;border-radius:999px;padding:4px 12px;font-size:13px;color:#C9D3E3}
+  .badge b{color:#F7F6F2}
+  main{padding:32px 24px 56px}
+  .panel{background:#FBFBF8;border:1px solid var(--line);border-radius:10px;padding:24px}
+  label{display:block;font-weight:600;color:var(--ink);font-size:14px;margin-bottom:6px}
+  .examples{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .examples span{font-size:14px;color:var(--muted);align-self:center;margin-right:4px}
+  button{font:600 14px Inter,Arial,sans-serif;border-radius:8px;cursor:pointer}
+  .chip{background:var(--paper2);border:1px solid var(--line);color:var(--ink);padding:7px 12px}
+  .chip:hover{border-color:var(--blue)}
+  textarea,select{width:100%;font:15px/1.5 Inter,Arial,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+  textarea{min-height:150px;resize:vertical}
+  textarea:focus,select:focus{outline:2px solid var(--blue);outline-offset:1px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .actions{display:flex;align-items:center;gap:16px;margin-top:20px}
+  .primary{background:var(--blue);color:#fff;border:0;padding:12px 22px;font-size:15px}
+  .primary:disabled{opacity:.6;cursor:wait}
+  .hint{font-size:13px;color:var(--muted)}
+  .msg{margin-top:16px;padding:12px 14px;border-radius:8px;background:#FBEFE3;color:#7A4510;display:none}
+  #results{display:none;margin-top:28px}
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .tile{background:#FBFBF8;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:10px;padding:18px}
+  .tile.warm{border-top-color:var(--orange)}
+  .tile .k{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+  .tile .v{font:700 24px/1.2 'Space Grotesk',Arial,sans-serif;color:var(--ink);margin:6px 0}
+  .tile .n{font-size:14px}
+  h2{font-size:22px;margin:28px 0 12px}
+  .advice{display:grid;gap:10px}
+  .advice div{padding:12px 14px;border-radius:8px;border-left:4px solid var(--blue);background:#EEF4F8;color:var(--ink)}
+  .advice .warn{border-left-color:var(--orange);background:#FBEFE3}
+  .advice .grey{border-left-color:#9AA5B1;background:var(--paper2)}
+  .split{display:grid;grid-template-columns:3fr 2fr;gap:24px}
+  .bar{display:grid;grid-template-columns:170px 1fr 52px;align-items:center;gap:10px;font-size:14px;color:var(--ink);margin:6px 0}
+  .track{background:var(--paper2);border-radius:4px;height:14px;overflow:hidden}
+  .fill{background:#9AA5B1;height:100%}
+  .bar.top .fill{background:var(--blue)}
+  .bar .p{text-align:right;font-variant-numeric:tabular-nums}
+  details{margin-top:20px;font-size:14px}
+  summary{cursor:pointer;color:var(--blue);font-weight:600}
+  footer{border-top:1px solid var(--line);padding:24px;font-size:14px;color:var(--muted)}
+  footer a,main a{color:var(--blue)}
+  @media (max-width:720px){.row,.tiles,.split{grid-template-columns:1fr}header h1{font-size:32px}.bar{grid-template-columns:120px 1fr 48px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Bank Complaint Insights · Live demo</p>
+    <h1>Complaint Triage Demo</h1>
+    <p>Paste a customer complaint about a bank. The models check whether it is a mass template letter, pick the team, name the topic and place it in a queue sorted by how likely the bank will owe a fix or refund.</p>
+    <div class="badges">
+      <span class="badge">Trained on <b>78,284</b> real CFPB complaints</span>
+      <span class="badge">Routing: <b>64%</b> automatic, <b>94%</b> correct</span>
+      <span class="badge">Top 20% of queue: <b>43%</b> of fixes</span>
+      <span class="badge" id="status">Models: <b>loading…</b></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel" aria-labelledby="formTitle">
+    <h2 id="formTitle" style="margin-top:0">Complaint</h2>
+    <div class="examples" id="examples"><span>Try an example:</span></div>
+    <label for="text">Complaint text</label>
+    <textarea id="text" maxlength="5000" placeholder="At least 10 words, in English…"></textarea>
+    <div class="row">
+      <div>
+        <label for="product">Product (optional)</label>
+        <select id="product"><option value="">Let the model decide</option></select>
+      </div>
+      <div>
+        <label for="issue">Issue (optional)</label>
+        <select id="issue" disabled><option value="">(not given)</option></select>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="go">Analyse complaint</button>
+      <span class="hint">The first request can take a few seconds while the models load.</span>
+    </div>
+    <div class="msg" id="msg" role="alert"></div>
+  </section>
+
+  <section id="results" aria-live="polite">
+    <div class="tiles">
+      <div class="tile"><div class="k">Template check</div><div class="v" id="tTemplate"></div><div class="n" id="nTemplate"></div></div>
+      <div class="tile"><div class="k">Team</div><div class="v" id="tTeam"></div><div class="n" id="nTeam"></div></div>
+      <div class="tile warm"><div class="k">Relief risk</div><div class="v" id="tRelief"></div><div class="n" id="nRelief"></div></div>
+    </div>
+
+    <h2>Suggested handling</h2>
+    <div class="advice" id="advice"></div>
+
+    <div class="split">
+      <div>
+        <h2>Team probabilities</h2>
+        <div id="bars"></div>
+      </div>
+      <div>
+        <h2>Topic</h2>
+        <p style="margin:0;color:var(--ink);font-weight:600" id="topic"></p>
+        <p class="hint" id="topicNote"></p>
+      </div>
+    </div>
+
+    <details>
+      <summary>Cleaned text the models saw</summary>
+      <p id="cleaned"></p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Demo for a fictional bank’s complaint team, built by Snehalkumar Tandel. Models were trained on public complaints about US banks (CFPB Consumer Complaint Database, Jan–Feb 2025); bank and app names are hidden from the relief model. The relief score ranks complaints; it is not a probability. Example texts are written for this demo. Text you enter is analysed and not stored.
+    · <a href="https://github.com/snehal201/bank-complaint-insights" target="_blank" rel="noopener">Code on GitHub</a>
+  </div>
+</footer>
+
+<script>
+const EXAMPLES = {
+  "Overdraft fee": "I was charged a $35 overdraft fee on my checking account even though my balance was positive when the card purchase was approved. The payment posted two days later and the bank reordered my transactions. I asked for a refund at the branch and was told no.",
+  "Payment scam": "I sent $900 with Zelle to someone selling a used car online. After the payment the seller blocked me and the listing disappeared. My bank says the payment was authorized by me so they will not return the money, even though I reported the scam within one hour.",
+  "Mortgage escrow": "My mortgage servicer increased my monthly payment by $400 because of an escrow shortage, but my property tax did not change. They paid the homeowners insurance twice and now say I owe the difference. I have sent proof three times and nobody corrects the escrow account.",
+  "Template-style letter": "I am writing to formally express my concerns regarding Zelle's handling of disputes, particularly in light of the recent CFPB lawsuit highlighting serious issues with the platform. Despite reporting discrepancies, my financial institution and Zelle failed to investigate my claims adequately. They told me recovering lost funds was impossible and tracking these transactions was unfeasible. The CFPB's findings show that Zelle has neglected to protect consumers and allowed repeat offenders to exploit the system, leaving users vulnerable to scams."
+};
+const $ = id => document.getElementById(id);
+const pct = x => (x >= 0.995 && x < 1 ? ">99" : Math.round(x * 100)) + "%";
+let issuesByProduct = {};
+
+for (const [name, text] of Object.entries(EXAMPLES)) {
+  const b = document.createElement("button");
+  b.className = "chip"; b.type = "button"; b.textContent = name;
+  b.onclick = () => { $("text").value = text; $("text").focus(); };
+  $("examples").appendChild(b);
+}
+
+function option(sel, value, label) {
+  const o = document.createElement("option");
+  o.value = value; o.textContent = label; sel.appendChild(o);
+}
+
+$("product").onchange = () => {
+  const sel = $("issue"), p = $("product").value;
+  sel.innerHTML = ""; option(sel, "", "(not given)");
+  for (const i of (issuesByProduct[p] || [])) option(sel, i, i);
+  sel.disabled = !p;
+};
+
+fetch("/api/analyze").then(r => r.json()).then(d => {
+  issuesByProduct = d.issuesByProduct || {};
+  for (const p of Object.keys(issuesByProduct).sort()) option($("product"), p, p);
+  $("status").innerHTML = d.status === "ok" ? "Models: <b>ready</b>" : "Models: <b>unavailable</b>";
+}).catch(() => { $("status").innerHTML = "Models: <b>unavailable</b>"; });
+
+function showMsg(text) { $("msg").textContent = text; $("msg").style.display = text ? "block" : "none"; }
+
+function advice(cls, html) {
+  const d = document.createElement("div"); if (cls) d.className = cls; d.innerHTML = html; $("advice").appendChild(d);
+}
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function render(d) {
+  const t = d.template, r = d.routing, rel = d.relief;
+  $("tTemplate").textContent = t.isTemplate ? "Template" : "Individual";
+  $("nTemplate").textContent = t.nearCopies.toLocaleString("en-US") + " near-copies among known complaints";
+  $("tTeam").textContent = r.team;
+  $("nTeam").textContent = "Model is " + pct(r.confidence) + " sure";
+  const band = rel.band.charAt(0).toUpperCase() + rel.band.slice(1);
+  $("tRelief").textContent = band;
+  $("nRelief").textContent = "Position in a queue sorted by relief score (" + rel.score.toFixed(2) + ").";
+
+  $("advice").innerHTML = "";
+  if (t.isTemplate) advice("grey", "<b>Template queue.</b> This text closely matches many known complaints. Template complaints ended with a fix in under 1% of cases: answer them in a batch with a reviewed standard reply, and check for any individual detail.");
+  if (r.autoRoute) advice("", "<b>Route automatically to " + esc(r.team) + ".</b> The model is at least " + pct(r.threshold) + " sure.");
+  else advice("warn", "<b>Manual triage.</b> The model is only " + pct(r.confidence) + " sure (threshold " + pct(r.threshold) + "); best guess: " + esc(r.team) + ".");
+  if (rel.band === "top 10%" || rel.band === "top 20%") advice("warn", "<b>Priority review.</b> Relief risk is in the " + esc(rel.band) + " of the queue: the bank has probably made a mistake it will need to fix.");
+  else advice("grey", "Relief risk is " + esc(rel.band) + ": normal priority (average relief rate " + pct(rel.baseRate) + ").");
+
+  $("bars").innerHTML = "";
+  r.ranking.forEach(([team, p], i) => {
+    const row = document.createElement("div"); row.className = "bar" + (i === 0 ? " top" : "");
+    row.innerHTML = '<span></span><div class="track"><div class="fill"></div></div><span class="p"></span>';
+    row.children[0].textContent = team;
+    row.querySelector(".fill").style.width = (p * 100).toFixed(1) + "%";
+    row.children[2].textContent = pct(p);
+    $("bars").appendChild(row);
+  });
+  $("topic").textContent = d.topic.name;
+  $("topicNote").textContent = "Topic weight " + d.topic.weight.toFixed(3) + ". Relief model used product: " + rel.productUsed + ".";
+  $("cleaned").textContent = d.cleanedText;
+  $("results").style.display = "block";
+  $("results").scrollIntoView({behavior: "smooth", block: "start"});
+}
+
+$("go").onclick = async () => {
+  showMsg("");
+  const text = $("text").value.trim();
+  if (text.split(/\s+/).length < 10) { showMsg("Please enter at least 10 words."); return; }
+  $("go").disabled = true; $("go").textContent = "Analysing…";
+  try {
+    const res = await fetch("/api/analyze", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({text, product: $("product").value, issue: $("issue").value})});
+    const d = await res.json();
+    if (!res.ok) showMsg(d.error || "Something went wrong."); else render(d);
+  } catch (e) { showMsg("The demo could not be reached. Please try again."); }
+  finally { $("go").disabled = false; $("go").textContent = "Analyse complaint"; }
+};
+</script>
+</body>
+</html>

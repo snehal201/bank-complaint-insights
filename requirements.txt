@@ -1,10 +1,8 @@
-pandas>=2.2
-pyarrow>=16
-numpy>=1.26
-scikit-learn>=1.5
-xgboost>=2.1
-matplotlib>=3.9
-seaborn>=0.13
-streamlit>=1.38
-plotly>=5.24
-pytest>=8.3
+# Runtime dependencies for the Vercel demo function (api/analyze.py) ONLY.
+# For the full analysis pipeline, notebooks and tests use requirements-dev.txt.
+# Versions match the ones that trained the saved models in models/.
+scikit-learn==1.9.1
+scipy==1.18.1
+numpy==2.5.5
+pandas==3.1.2
+joblib==1.6.0

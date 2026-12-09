@@ -1,0 +1,10 @@
+.venv/
+data/
+reports/
+docs/
+tests/
+app/
+notebooks/
+pyproject.toml
+requirements-dev.txt
+models/*.parquet

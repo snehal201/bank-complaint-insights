@@ -6,4 +6,8 @@ __pycache__/
 data/raw/
 data/processed/
 .env
-models/
+models/*
+!models/template_index.joblib
+!models/routing.joblib
+!models/topics_k16.joblib
+!models/relief.joblib
