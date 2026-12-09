@@ -2,6 +2,8 @@
 
 What are bank customers complaining about, which problems end in compensation, and can complaints be routed automatically? This project answers those questions with NLP on real complaints from the CFPB Consumer Complaint Database, and turns the results into recommendations for a (fictional) bank's customer service team.
 
+**Live demo:** https://bank-complaint-insights.vercel.app
+
 See [docs/project_brief.md](docs/project_brief.md) for the business questions, stakeholders and deliverables.
 
 ## Status
@@ -14,7 +16,7 @@ See [docs/project_brief.md](docs/project_brief.md) for the business questions, s
 - [x] Routing classifier: TF-IDF + logistic regression, macro F1 0.85 on a later time period; 64% of complaints auto-routed at 94% accuracy (`reports/routing/summary.md`)
 - [x] Relief-risk analysis: logistic regression, ROC AUC 0.74; the top 20% of the queue holds 43% of relief cases (`reports/relief/summary.md`)
 - [ ] Power BI dashboard
-- [x] Live web demo on Vercel (`index.html` + `api/analyze.py`)
+- [x] Live web demo on Vercel: https://bank-complaint-insights.vercel.app (`index.html` + `api/analyze.py`)
 - [x] Streamlit demo: paste a complaint, get template check, team, topic and relief-risk queue position (`app/streamlit_app.py`)
 - [ ] Management deck (DE/EN) and recorded presentation
 
