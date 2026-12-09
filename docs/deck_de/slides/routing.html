@@ -1,0 +1,22 @@
+<section id="routing" class="with-source">
+<p class="eyebrow">Lösung 1</p>
+<h2>Zwei von drei Beschwerden lassen sich automatisch zuweisen</h2>
+<div style="display:flex;gap:96px;flex:1">
+<div style="flex:1">
+<p class="num rise">64 %</p>
+<p class="lead rise d1" style="margin-bottom:40px">automatisch zugewiesen, <b>94 %</b> davon richtig, wenn das Modell zu mindestens 80 % sicher ist.</p>
+<p>Schwierigster Fall: 20 % der Beschwerden zu Zahlungs-Apps landen beim Konten-Team. Eine Zelle-Zahlung vom Girokonto passt zu beiden, dafür braucht es eine klare Regel, kein besseres Modell.</p>
+</div>
+<div style="flex:1">
+<table>
+<tr><th>Modell sicher ab</th><th class="r">Automatisch</th><th class="r">Richtig</th></tr>
+<tr><td>70 %</td><td class="r">74 %</td><td class="r">92,0 %</td></tr>
+<tr class="hl"><td>80 %</td><td class="r">64 %</td><td class="r">94,3 %</td></tr>
+<tr><td>90 %</td><td class="r">50 %</td><td class="r">96,6 %</td></tr>
+</table>
+<p style="margin-top:32px;font-size:24px">Die Bank wählt den Kompromiss: höhere Sicherheit, weniger Fehler, mehr Handarbeit.</p>
+</div>
+</div>
+<p class="source">6 Teams. TF-IDF + logistische Regression, trainiert auf Beschwerden vor dem 10.02.2025, getestet auf 6.949 späteren. Macro-F1 0,85 (immer das größte Team wählen: 0,07).</p>
+<aside>Jetzt zu den Lösungen. Ich habe ein Modell trainiert, das eine Beschwerde liest und eines von sechs Teams auswählt. Um es so zu testen, wie eine Bank es nutzen würde, hat es aus Beschwerden vor dem 10. Februar gelernt und wurde auf späteren getestet. Wenn es nur die Beschwerden zuweist, bei denen es zu mindestens 80 Prozent sicher ist, bearbeitet es 64 Prozent automatisch und liegt in 94 Prozent richtig. Der schwierigste Fall sind Beschwerden zu Zahlungs-Apps, die auch ein Girokonto betreffen. Sie passen zu zwei Teams, deshalb braucht die Bank dafür eine klare Regel.</aside>
+</section>

@@ -1,0 +1,23 @@
+<section id="queue" class="alt with-source">
+<p class="eyebrow">Solution 2</p>
+<h2>Sort the queue by relief risk: the fixes come first</h2>
+<div style="display:flex;gap:96px;flex:1">
+<div style="flex:1">
+<p class="num rise">43%</p>
+<p class="lead rise d1" style="margin-bottom:40px">of all cases the bank ends up fixing sit in the top 20% of the sorted queue.</p>
+<p>Customers with a real billing error get an answer sooner, and the bank corrects mistakes before they repeat.</p>
+</div>
+<div style="flex:1">
+<table>
+<tr><th>Review first</th><th class="r">Fix rate</th><th class="r">Fixes caught</th></tr>
+<tr><td>Top 10%</td><td class="r">41.9%</td><td class="r">26%</td></tr>
+<tr class="hl"><td>Top 20%</td><td class="r">35.0%</td><td class="r">43%</td></tr>
+<tr><td>Top 30%</td><td class="r">31.8%</td><td class="r">59%</td></tr>
+<tr><td>Unsorted (average)</td><td class="r">16.3%</td><td class="r">—</td></tr>
+</table>
+<p style="margin-top:32px;font-size:24px">Bank and app names are hidden from the model, so it scores the problem, not the bank.</p>
+</div>
+</div>
+<p class="source">Logistic regression on text, product and issue; ROC AUC 0.74. Tested on 6,897 complaints from 10 Feb 2025 with a final outcome. The score ranks complaints; it is not a probability.</p>
+<aside>The second solution is a relief score. A second model reads the complaint and estimates how likely it ends with a fix. If the team works through the top 20 percent of the queue first, it reaches 43 percent of all cases where the bank must fix something. One thing I checked carefully: the first version learned bank nicknames, so it was predicting which bank pays, not which problem. I hid bank and app names from the model, which cost a little accuracy, but now it scores the problem itself.</aside>
+</section>

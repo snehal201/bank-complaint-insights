@@ -1,0 +1,23 @@
+<section id="queue" class="alt with-source">
+<p class="eyebrow">Lösung 2</p>
+<h2>Warteschlange nach Abhilfe-Risiko sortieren: Korrekturen zuerst</h2>
+<div style="display:flex;gap:96px;flex:1">
+<div style="flex:1">
+<p class="num rise">43 %</p>
+<p class="lead rise d1" style="margin-bottom:40px">aller Fälle, die die Bank am Ende korrigiert, liegen in den obersten 20 % der sortierten Warteschlange.</p>
+<p>Kunden mit einem echten Abrechnungsfehler bekommen schneller eine Antwort, und die Bank korrigiert Fehler, bevor sie sich wiederholen.</p>
+</div>
+<div style="flex:1">
+<table>
+<tr><th>Zuerst prüfen</th><th class="r">Abhilfequote</th><th class="r">Erfasste Fälle</th></tr>
+<tr><td>Oberste 10 %</td><td class="r">41,9 %</td><td class="r">26 %</td></tr>
+<tr class="hl"><td>Oberste 20 %</td><td class="r">35,0 %</td><td class="r">43 %</td></tr>
+<tr><td>Oberste 30 %</td><td class="r">31,8 %</td><td class="r">59 %</td></tr>
+<tr><td>Unsortiert (Schnitt)</td><td class="r">16,3 %</td><td class="r">–</td></tr>
+</table>
+<p style="margin-top:32px;font-size:24px">Bank- und App-Namen sind für das Modell ausgeblendet. Es bewertet das Problem, nicht die Bank.</p>
+</div>
+</div>
+<p class="source">Logistische Regression auf Text, Produkt und Problem; ROC-AUC 0,74. Getestet auf 6.897 Beschwerden ab 10.02.2025 mit abschließendem Ergebnis. Der Score ordnet Beschwerden; er ist keine Wahrscheinlichkeit.</p>
+<aside>Die zweite Lösung ist ein Abhilfe-Score. Ein zweites Modell liest die Beschwerde und schätzt, wie wahrscheinlich sie mit Abhilfe endet. Wenn das Team zuerst die obersten 20 Prozent der Warteschlange bearbeitet, erreicht es 43 Prozent aller Fälle, in denen die Bank etwas korrigieren muss. Eine Sache habe ich genau geprüft: Die erste Version hat Spitznamen von Banken gelernt. Sie hat also vorhergesagt, welche Bank zahlt, nicht welches Problem vorliegt. Ich habe Bank- und App-Namen ausgeblendet. Das hat etwas Genauigkeit gekostet, aber jetzt bewertet das Modell das Problem selbst.</aside>
+</section>

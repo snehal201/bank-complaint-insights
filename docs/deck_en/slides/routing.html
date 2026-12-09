@@ -1,0 +1,22 @@
+<section id="routing" class="with-source">
+<p class="eyebrow">Solution 1</p>
+<h2>Two in three complaints can go to the right team automatically</h2>
+<div style="display:flex;gap:96px;flex:1">
+<div style="flex:1">
+<p class="num rise">64%</p>
+<p class="lead rise d1" style="margin-bottom:40px">routed automatically at <b>94%</b> accuracy, when the model is at least 80% sure.</p>
+<p>Hardest case: 20% of payment-app complaints land with the accounts team. A Zelle payment from a checking account fits both, so this needs a clear rule, not a better model.</p>
+</div>
+<div style="flex:1">
+<table>
+<tr><th>Model at least</th><th class="r">Auto-routed</th><th class="r">Correct</th></tr>
+<tr><td>70% sure</td><td class="r">74%</td><td class="r">92.0%</td></tr>
+<tr class="hl"><td>80% sure</td><td class="r">64%</td><td class="r">94.3%</td></tr>
+<tr><td>90% sure</td><td class="r">50%</td><td class="r">96.6%</td></tr>
+</table>
+<p style="margin-top:32px;font-size:24px">The bank chooses the trade-off: higher confidence, fewer mistakes, more manual work.</p>
+</div>
+</div>
+<p class="source">6 teams. TF-IDF + logistic regression, trained on complaints before 10 Feb 2025, tested on 6,949 later ones. Macro F1 0.85 (always picking the biggest team: 0.07).</p>
+<aside>Now to the solutions. I trained a model that reads a complaint and picks one of six teams. To test it the way a bank would use it, it learned from complaints before the tenth of February and was tested on later ones. If it only routes the complaints where it is at least 80 percent sure, it handles 64 percent of them automatically and is right 94 percent of the time. The hardest case is payment-app complaints that also involve a checking account. These fit two teams, so the bank needs a clear rule for them.</aside>
+</section>

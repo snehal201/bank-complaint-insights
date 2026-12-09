@@ -1,0 +1,20 @@
+<section id="templates" class="dark with-source">
+<p class="eyebrow">Finding 1</p>
+<h2>Most written complaints are copies of a few template letters</h2>
+<div style="display:flex;gap:96px;align-items:center;flex:1">
+<div style="flex:1">
+<p class="num rise" style="font-size:240px">61%</p>
+<p class="lead rise d1">of 78,284 complaints are near-copies of at least five others.</p>
+</div>
+<div style="flex:1">
+<table>
+<tr><th style="color:#9FB0C8;border-color:#C9D3E3">Type</th><th class="r" style="color:#9FB0C8;border-color:#C9D3E3">Complaints</th><th class="r" style="color:#9FB0C8;border-color:#C9D3E3">Ended with a fix</th></tr>
+<tr><td style="color:#F7F6F2;border-color:#3A4866">Template letters</td><td class="r" style="color:#F7F6F2;border-color:#3A4866">47,444</td><td class="r" style="color:#F7F6F2;border-color:#3A4866"><b>0.7%</b></td></tr>
+<tr><td style="color:#F7F6F2;border-color:#3A4866">Individual complaints</td><td class="r" style="color:#F7F6F2;border-color:#3A4866">30,840</td><td class="r" style="color:#F7F6F2;border-color:#3A4866"><b>12.8%</b></td></tr>
+</table>
+<p style="margin-top:40px;color:#C9D3E3">Most templates are about payment apps: 38,756 are money transfer complaints.</p>
+</div>
+</div>
+<p class="source">Template = text similarity above 0.5 (TF-IDF cosine) with at least 5 other complaints. “Fix” = closed with monetary or non-monetary relief.</p>
+<aside>The first finding surprised me. My first topic model was dominated by a few repeated phrasings. When I measured text similarity, 61 percent of the complaints turned out to be near-copies of at least five others: template letters, mostly about payment apps. They almost never end with a fix: 0.7 percent, compared with 12.8 percent for individual complaints. So I separated them before any further analysis, and the bank can do the same when complaints arrive.</aside>
+</section>
